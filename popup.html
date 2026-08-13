@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X 清净助手</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>X 清净助手</h1>
+          <p>本地识别，不上传浏览内容</p>
+        </div>
+        <span id="status" class="status">已开启</span>
+      </header>
+
+      <section class="count-card">
+        <span>本页已隐藏</span>
+        <strong id="pageCount">0</strong>
+      </section>
+
+      <section class="switches">
+        <label>
+          <span>总开关</span>
+          <input id="enabled" type="checkbox">
+        </label>
+        <label>
+          <span>隐藏推广</span>
+          <input id="hidePromoted" type="checkbox">
+        </label>
+        <label>
+          <span>拦截黄推与垃圾内容</span>
+          <input id="hideSpam" type="checkbox">
+        </label>
+      </section>
+
+      <section class="stats">
+        <div><strong id="totalBlocked">0</strong><span>累计隐藏</span></div>
+        <div><strong id="promoted">0</strong><span>推广</span></div>
+        <div><strong id="spam">0</strong><span>垃圾内容</span></div>
+      </section>
+
+      <button id="openOptions" class="primary" type="button">打开详细设置</button>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

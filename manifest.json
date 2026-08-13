@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "X 清净助手",
+  "version": "2.0.2",
+  "description": "在本地隐藏 X 上的推广内容、色情引流和垃圾账号，支持白名单、黑名单与可撤销查看。",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "X 清净助手",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

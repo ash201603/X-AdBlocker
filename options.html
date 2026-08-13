@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X 清净助手 · 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">X 清净助手 2.0.2</span>
+          <h1>把过滤权留在本地</h1>
+          <p>设置只保存在 Chrome 本机。插件不读取 Cookie，不调用 X 的静音或拉黑接口，也不上传你的浏览内容。</p>
+        </div>
+        <span id="saveState" class="save-state">已保存</span>
+      </header>
+
+      <section>
+        <h2>识别强度</h2>
+        <p class="hint">推荐“均衡”。“严格”会拦得更多，也更容易误判普通讨论。</p>
+        <div class="segmented">
+          <label><input type="radio" name="sensitivity" value="relaxed"><span>宽松</span></label>
+          <label><input type="radio" name="sensitivity" value="balanced"><span>均衡</span></label>
+          <label><input type="radio" name="sensitivity" value="strict"><span>严格</span></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>自定义关键词</h2>
+        <p class="hint">显示名称命中即隐藏；正文仅在不超过 20 个中文字时生效。建议填写完整引流话术，减少误判。</p>
+        <textarea id="customKeywords" rows="7" placeholder="例如：主页看完整资源"></textarea>
+      </section>
+
+      <div class="two-column">
+        <section>
+          <h2>屏蔽账号</h2>
+          <p class="hint">每行一个 @handle。该账号的推文会直接隐藏。</p>
+          <textarea id="blockedHandles" rows="9" placeholder="@example_spam"></textarea>
+        </section>
+        <section>
+          <h2>永久放行账号</h2>
+          <p class="hint">白名单账号跳过垃圾内容识别，但其推广推文仍可被隐藏。</p>
+          <textarea id="allowedHandles" rows="9" placeholder="@trusted_account"></textarea>
+        </section>
+      </div>
+
+      <section class="danger-zone">
+        <div>
+          <h2>重置累计统计</h2>
+          <p class="hint">只清空数字，不删除关键词、白名单或黑名单。</p>
+        </div>
+        <button id="resetStats" type="button">清空统计</button>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
